@@ -1,10 +1,10 @@
 # Who Pays the Teams? Sponsorship in League of Legends Esports, 2019–2026
 
-**Michael Chow**
+**Michael Chow** · Final report: [report.pdf](report.pdf)
 
 ## Research question
 
-Which industries sponsored top League of Legends organizations from 2019 to 2026, and which categories were most prominent over time? Sponsorship is the main source of revenue for most esports teams, so who pays them shapes what they can do. Using archived copies of the "Partners" and "Sponsors" pages of 10 long-running franchise organizations (Team Liquid, Cloud9, FlyQuest, G2 Esports, Fnatic, Team Vitality, SK Gaming, T1, Gen.G and Dplus KIA) from the Internet Archive's Wayback Machine, I will code every sponsor by industry and track how the mix changed. I expect energy drink and hardware brands early on, a crypto and Web3 surge in 2021–2022, a drop after the FTX crash, and a rise in betting and prediction market sponsors from late 2024. Full details are in [`proposal.md`](proposal.md).
+Which industries sponsored top League of Legends organizations from 2019 to 2026, and which categories were most prominent over time? Sponsorship is the main source of revenue for most esports teams, so who pays them shapes what they can do. Using archived copies of the "Partners" and "Sponsors" pages of 9 long-running franchise organizations (Team Liquid, Cloud9, FlyQuest, G2 Esports, Fnatic, Team Vitality, SK Gaming, T1 and Gen.G) from the Internet Archive's Wayback Machine, I will code every sponsor by industry and track how the mix changed. I expect energy drink and hardware brands early on, a crypto and Web3 surge in 2021–2022, a drop after the FTX crash, and a rise in betting and prediction market sponsors from late 2024. Full details are in [`proposal.md`](proposal.md).
 
 ## Data
 
@@ -16,8 +16,10 @@ Which industries sponsored top League of Legends organizations from 2019 to 2026
 
 | | Count |
 | --- | --- |
-| Organizations with at least one capture | 9 of 10 (none found for Dplus KIA) |
-| Captures selected (2 per organization per year, 2019–2026) | 112 of 160 (48 missing) |
+| Organizations with at least one capture | 9 of 9 |
+| Captures selected (2 per organization per year, 2019–2026) | 112 of 144 (32 missing) |
+
+*Dplus KIA was also searched at the start, but the Internet Archive has no partner page for it, so it is left out of the project. It still appears in the notebook's search output.*
 | Captures from the target months (Jan–Feb, Nov–Dec) | 81 |
 | Raw sponsor mentions parsed | 2,393 |
 | Clean rows (organization × year × period × sponsor) | 736 (after removing 417 rows coded `not_a_sponsor`) |
@@ -63,7 +65,7 @@ All analysis is in [`analysis.ipynb`](analysis.ipynb), which reads the clean dat
 
 **5. New deals follow the same pattern.** Teams add 10–15 new sponsors a year. New crypto sponsors appear only in 2021–2022 (3 a year) plus one in 2024, while new betting sponsors cluster in 2024–2026.
 
-**Limitations.** Coverage is uneven: Dplus KIA has no archived partner page, Gen.G has four years of data, and only 4–5 teams have data in 2019–2021, so a single team moves a percentage by 20–25 points. A partner page shows that a sponsor is present, not how much it pays. Industry codes are my judgment, and 2026 only runs through early November.
+**Limitations.** Coverage is uneven: Gen.G has four years of data, and only 4–5 teams have data in 2019–2021, so a single team moves a percentage by 20–25 points. A partner page shows that a sponsor is present, not how much it pays. Industry codes are my judgment, and 2026 only runs through early November.
 
 ## How to reproduce
 
@@ -83,7 +85,7 @@ A first run takes about 20–40 minutes because of the pause between requests; r
 | `collect_and_clean.ipynb` | Collection and cleaning notebook |
 | `analysis.ipynb` | Analysis notebook: tables and figures |
 | `figures/` | Saved figures |
-| `report.md` | Final write-up (placeholder) |
+| `report.pdf` | Final report |
 | `code/` | Test CDX request from the proposal |
 | `data/` | Data sample, hand-coding files and data dictionary |
 | `requirements.txt` | Python packages needed |
